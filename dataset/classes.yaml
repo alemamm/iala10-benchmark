@@ -1,0 +1,62 @@
+# IALA Buoy Classification Dataset — Class Hierarchy
+#
+# Follows the IALA Maritime Buoyage System (MBS) R1001.
+# Folder structure is kept flat for ImageFolder / HuggingFace compatibility.
+# This file encodes the semantic hierarchy and metadata.
+#
+# Region policy: lateral classes use Region A semantics (red=port, green=starboard).
+# Samples are included if they are definitively Region A (shape/topmark confirm it)
+# or region-ambiguous (e.g. pillar/spar buoys with no distinguishing shape or topmark).
+# Buoys that are definitively Region B (e.g. red conical = starboard in B only) are excluded.
+
+hierarchy:
+  cardinal:
+    description: Cardinal marks indicate the direction of safe water relative to a hazard.
+    iala_mbs: true
+    classes:
+      cardinal_north:
+        description: Pass to the north of the mark. Black over yellow body, two cones pointing up.
+      cardinal_east:
+        description: Pass to the east of the mark. Black-yellow-black body, two cones base-to-base.
+      cardinal_south:
+        description: Pass to the south of the mark. Yellow over black body, two cones pointing down.
+      cardinal_west:
+        description: Pass to the west of the mark. Yellow-black-yellow body, two cones apex-to-apex.
+
+  lateral:
+    description: Lateral marks define the edges of navigable channels. Region A (Europe, Africa, Asia, Oceania).
+    iala_mbs: true
+    region: A
+    classes:
+      lateral_port_a:
+        description: Port-hand mark. Red can/cylindrical buoy, red light.
+      lateral_starboard_a:
+        description: Starboard-hand mark. Green conical buoy, green light.
+
+  safe_water:
+    description: Navigable water all around. Used for mid-channel / fairway approach. Red and white vertical stripes.
+    iala_mbs: true
+    classes:
+      safe_water: {}
+
+  special:
+    description: >-
+      Special areas not primarily for navigation (cables, pipelines, exercise zones, ODAS).
+      Yellow body, X topmark. Buoys are included if they serve a designated-area purpose with
+      yellow coloring, even without a visible X topmark. Research instruments, weather buoys,
+      and racing marks are excluded (placed in "other").
+    iala_mbs: true
+    classes:
+      special: {}
+
+  mooring:
+    description: Mooring buoys. Not part of the IALA MBS but commonly charted. Typically white with blue band, no topmark.
+    iala_mbs: false
+    classes:
+      mooring: {}
+
+  other:
+    description: Catch-all for buoys that do not fit the above classes, including isolated danger, EWMB, non-standard, or ambiguous marks.
+    iala_mbs: false
+    classes:
+      other: {}
